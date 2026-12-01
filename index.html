@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CandyZoo – Bald in der Schweiz!</title>
+<meta name="description" content="CandyZoo – die bunte Süssigkeiten-Welt kommt bald in die Schweiz.">
+<meta name="theme-color" content="#1a0f18">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="og.png">
+<link rel="canonical" href="https://candyzoo.ch/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CandyZoo">
+<meta property="og:title" content="CandyZoo – Bald in der Schweiz!">
+<meta property="og:description" content="Die bunte Süssigkeiten-Welt kommt bald in die Schweiz.">
+<meta property="og:url" content="https://candyzoo.ch/">
+<meta property="og:image" content="https://candyzoo.ch/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="image" href="bg-mobile.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="bg-desktop.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --pink:#ff2d8a; --pink-deep:#e0167a; --pink-soft:#ffc2dc;
+    --lemon:#ffe03a; --lemon-edge:#d9b400;
+    --ink:#3a1d4a; --night:#1a0f18;
+    /* photo geometry (desktop photo is 1672x941) */
+    --ratio:1672/941; --ratio-n:1.7768;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--night)}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;
+    color:#fff;background:var(--night);
+    min-height:100svh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ================= SCENE: photo + sign share one coordinate box ================= */
+  /* The box always "covers" the screen like background-size:cover, anchored to the top,
+     so the sign stays on the same spot of the photo on every device. */
+  .scene{
+    position:fixed;top:0;left:50%;z-index:0;
+    width:max(100vw, calc(100lvh * var(--ratio-n)));
+    aspect-ratio:var(--ratio);
+    translate:-50% 0;
+    container-type:inline-size;
+    background:var(--night) url("bg-desktop.webp") center top / 100% 100% no-repeat;
+  }
+  /* overall darkening + stronger at the bottom for the text */
+  .shade{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(26,15,24,.10) 0%, rgba(26,15,24,.22) 30%, rgba(26,15,24,.62) 55%, rgba(26,15,24,.86) 78%, rgba(26,15,24,.92) 100%);
+  }
+
+  /* ---------------- hanging sign ---------------- */
+  .hang{
+    position:absolute;left:50%;top:0;
+    width:var(--sign-w,31cqw);
+    translate:-50% 0;
+    animation:fadein .7s ease-out both;
+  }
+  /* realistic sway: rods pivot on fixed ceiling mounts, the sign rides on them (parallelogram) */
+  .hang{--rod-h:5.6cqw;--sway:4deg;--sway-x:calc(var(--rod-h) * .0698)}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  @keyframes rod{0%,100%{transform:rotate(calc(var(--sway) * -1))}50%{transform:rotate(var(--sway))}}
+  @keyframes ride{0%,100%{transform:translateX(var(--sway-x))}50%{transform:translateX(calc(var(--sway-x) * -1))}}
+
+  /* thin metal rods, colour toned down so they read as fittings, not graphics */
+  .rods{position:relative;height:var(--rod-h)}
+  .rods i,.rods b{position:absolute;top:0}
+  .rods i{
+    bottom:-.35cqw;width:max(2px,.24cqw);margin-left:calc(max(2px,.24cqw) / -2);
+    background:linear-gradient(90deg,#8a7a3a 0%,#d9c46a 45%,#f3e6a8 55%,#9c8a40 100%);
+    border-radius:1px;opacity:.9;
+    transform-origin:50% 0;
+    animation:rod 3.8s ease-in-out infinite;
+  }
+  .rods i::after{ /* small hinge on the sign */
+    content:"";position:absolute;bottom:-.2cqw;left:50%;translate:-50% 0;
+    width:max(5px,.6cqw);height:max(5px,.6cqw);border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#f4e39a,#9c8a40 70%);
+  }
+  .rods b{ /* fixed ceiling mount (does not move) */
+    width:max(10px,1.2cqw);height:max(4px,.45cqw);translate:-50% 0;
+    border-radius:0 0 max(2px,.25cqw) max(2px,.25cqw);
+    background:linear-gradient(#e9e3d6,#b7ad98);
+    box-shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+  .rods :nth-child(-n+2){left:18%}
+  .rods :nth-child(n+3){left:82%}
+  .sign{animation:ride 3.8s ease-in-out infinite}
+
+  .sign{
+    position:relative;
+    border-radius:2.4cqw;
+    padding:.6cqw 2.2cqw 1.25cqw;
+    background:
+      radial-gradient(120% 90% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%),
+      linear-gradient(180deg,#ffe85a 0%,#ffe03a 45%,#f5d12a 100%);
+    /* bottom face (we look at it from below) + realistic soft shadows */
+    box-shadow:
+      inset 0 .25cqw 0 rgba(255,255,255,.65),
+      inset 0 -.35cqw .5cqw rgba(160,120,0,.25),
+      0 .7cqw 0 var(--lemon-edge),
+      0 .8cqw 0 #b89800,
+      0 2.2cqw 2.4cqw rgba(30,10,20,.35),
+      0 4.5cqw 6cqw rgba(30,10,20,.30);
+    overflow:hidden;
+  }
+  /* light sheen sweeping across the panel */
+  .sign::after{
+    content:"";position:absolute;inset:-20% auto -20% -40%;width:30%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-18deg);
+    animation:sheen 6s ease-in-out 2s infinite;
+  }
+  @keyframes sheen{0%{left:-40%}22%,100%{left:120%}}
+  .logo{
+    display:block;text-align:center;white-space:nowrap;
+    font-family:"Pacifico",cursive;font-weight:400;
+    font-size:var(--logo-fs,5.3cqw);line-height:1.5;
+    color:var(--pink);
+    -webkit-text-stroke:max(2px,.55cqw) #fff;paint-order:stroke fill;
+    text-shadow:0 .35cqw 0 rgba(224,22,122,.35), 0 .5cqw 1.2cqw rgba(224,22,122,.25);
+  }
+
+  /* ================= CONTENT ================= */
+  .page{
+    position:relative;z-index:2;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:0 16px calc(14px + env(safe-area-inset-bottom));
+  }
+  .spacer{flex:0 0 var(--top-space,clamp(200px,32vh,330px))}
+  main{
+    flex:1;width:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(12px,2.4vh,24px);text-align:center;
+    padding:clamp(8px,2vh,24px) 0;
+  }
+
+  .rotator{position:relative;height:clamp(46px,8vw,80px);width:min(100%,980px)}
+  .rotator > *{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:clamp(28px,5.4vw,58px);line-height:1.05;color:#fff;
+    text-shadow:0 2px 0 rgba(224,22,122,.45), 0 6px 26px rgba(0,0,0,.55);
+    opacity:0;transform:translateY(16px) scale(.97);filter:blur(3px);
+    transition:opacity .38s ease,transform .45s cubic-bezier(.2,.9,.3,1.25),filter .38s ease;
+  }
+  .rotator > .on{opacity:1;transform:none;filter:none}
+  .rotator > .off{opacity:0;transform:translateY(-16px) scale(.97);filter:blur(3px)}
+
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+
+  footer{
+    text-align:center;font-weight:700;font-size:12px;color:rgba(255,255,255,.55);
+    padding-top:6px;
+  }
+
+  /* ================= PORTRAIT: phone / tablet photo (941x1672) ================= */
+  @media (max-aspect-ratio: 1/1){
+    :root{--ratio:941/1672;--ratio-n:.5628}
+    .scene{background-image:url("bg-mobile.webp")}
+    .hang{--sign-w:min(76cqw, 100vw - 28px)}
+    .hang{--rod-h:13cqw}
+    .sign{border-radius:4.6cqw;padding:1cqw 4cqw 2.4cqw;
+      box-shadow:
+        inset 0 .5cqw 0 rgba(255,255,255,.65),
+        inset 0 -.7cqw 1cqw rgba(160,120,0,.25),
+        0 1.4cqw 0 var(--lemon-edge),
+        0 1.6cqw 0 #b89800,
+        0 4.4cqw 4.8cqw rgba(30,10,20,.35),
+        0 9cqw 12cqw rgba(30,10,20,.30)}
+    .logo{--logo-fs:12.4cqw;-webkit-text-stroke:max(2px,1.1cqw) #fff}
+    .rods i{width:max(2px,.5cqw);margin-left:calc(max(2px,.5cqw) / -2)}
+    /* spacer = where the sign ends: rods + sign height, in photo coordinates */
+    .spacer{--top-space:calc(max(100vw, 100lvh * .5628) * .45)}
+    .shade{background:linear-gradient(180deg, rgba(26,15,24,.08) 0%, rgba(26,15,24,.18) 24%, rgba(26,15,24,.62) 44%, rgba(26,15,24,.86) 66%, rgba(26,15,24,.93) 100%)}
+  }
+  @media (max-aspect-ratio: 1/1) and (max-width:520px){
+    .rotator{height:80px}
+    .rotator > *{font-size:clamp(26px,8.2vw,34px)}
+  }
+  /* desktop: spacer follows the sign too */
+  @media (min-aspect-ratio: 1/1){
+    .spacer{--top-space:calc(max(100vw, 100lvh * 1.7768) * .19)}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .hang,.sign,.rods i,.sign::after{animation:none}
+    .rotator > *{transition:opacity .3s;transform:none;filter:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" aria-hidden="true">
+  <div class="hang">
+    <div class="swing">
+      <div class="rods"><b></b><i></i><b></b><i></i></div>
+      <div class="sign"><span class="logo">CandyZoo</span></div>
+    </div>
+  </div>
+</div>
+<div class="shade" aria-hidden="true"></div>
+
+<div class="page">
+  <div class="spacer"></div>
+  <main>
+    <div class="rotator" id="rotator" aria-live="polite"></div>
+  </main>
+  <footer>© <span id="y">2026</span> CandyZoo Schweiz · candyzoo.ch</footer>
+</div>
+
+<script>
+  // Languages (no flags). Bosnian & Croatian share the same sentence.
+  const L = [
+    ["DE","Bald in der Schweiz!","de","#ff2d8a"],
+    ["IT","Presto in Svizzera!","it","#7fd3ae"],
+    ["EN","Coming soon to Switzerland!","en","#b9a7f2"],
+    ["FR","Bientôt en Suisse !","fr","#ffd84a"],
+    ["TR","Yakında İsviçre'de!","tr","#ff8fbf"],
+    ["RU","Скоро в Швейцарии!","ru","#9fd8ff"],
+    ["SQ","Së shpejti në Zvicër!","sq","#7fd3ae"],
+    ["BS · HR","Uskoro u Švicarskoj!","hr","#b9a7f2"],
+    ["SR","Uskoro u Švajcarskoj!","sr","#ffd84a"],
+    ["UK","Незабаром у Швейцарії!","uk","#ff8fbf"],
+  ];
+  const rot = document.getElementById('rotator');
+  L.forEach(([code,text,lang,color],i)=>{
+    const h = document.createElement(i ? 'p' : 'h1');
+    h.lang = lang; h.textContent = text;
+    if(i) h.setAttribute('aria-hidden','true');
+    rot.appendChild(h);
+  });
+  const H = rot.children, STEP = 2000;
+  let cur = 0, timer;
+  function show(n,user){
+    if(n===cur) return;
+    const prev = H[cur];
+    prev.classList.remove('on'); prev.classList.add('off');
+    setTimeout(()=>prev.classList.remove('off'),450);
+    cur = n;
+    H[cur].classList.add('on');
+    if(user){clearInterval(timer);timer=setInterval(next,STEP);}
+  }
+  function next(){show((cur+1)%L.length)}
+  H[0].classList.add('on');
+  timer = setInterval(next,STEP);
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
